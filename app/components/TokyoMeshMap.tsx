@@ -23,10 +23,10 @@ type MeshResult = { a: 0 | 1; p65: number; t: MeshType; s: number };
 type TypeData = { meta: Record<string, string | number>; meshes: Record<string, MeshResult> };
 
 export const TYPE_STYLE: Record<MeshType, { label: string; color: string; desc: string }> = {
-  "self-contained": { label: "Self-contained", color: "#2a9d8f", desc: "Residents stay nearby. Few visitors come." },
-  hub: { label: "Hub", color: "#257de0", desc: "Residents stay nearby. Many visitors come." },
-  "hollowed-out": { label: "Hollowed-out", color: "#e56b5d", desc: "Residents go elsewhere. Few visitors come." },
-  "pass-through": { label: "Pass-through", color: "#8a63d2", desc: "Residents go elsewhere. Many visitors come." },
+  "self-contained": { label: "Self-contained", color: "#5A3D9E", desc: "Locals stay · few visitors" },
+  hub: { label: "Hub", color: "#8FB0F2", desc: "Locals stay · many visitors" },
+  "hollowed-out": { label: "Hollowed-out", color: "#D9770F", desc: "Locals leave · few visitors" },
+  "pass-through": { label: "Pass-through", color: "#EFDC5A", desc: "Locals leave · many visitors" },
 };
 
 export const STABLE_AT = 0.8; // types with certainty below 80% are drawn lighter
@@ -79,7 +79,7 @@ export default function TokyoMeshMap({ mode }: Props) {
             }
             const stable = r.s >= STABLE_AT;
             return {
-              color: r.a === 1 ? "#1b2b3c" : "#ffffff",
+              color: r.a === 1 ? "#2A2540" : "#ffffff",
               weight: r.a === 1 ? 1.4 : 0.6,
               opacity: r.a === 1 ? 0.95 : 0.8,
               fillColor: TYPE_STYLE[r.t].color,
@@ -116,7 +116,11 @@ export default function TokyoMeshMap({ mode }: Props) {
       const target = meshFeatures.filter((feature) => feature.properties?.key_code === TARGET_KEY);
       if (mode === "aging" && target.length) {
         L.geoJSON({ type: "FeatureCollection", features: target } as never, {
-          style: { color: "#f2b632", weight: 3.2, opacity: 1, fillOpacity: 0 },
+          style: { color: "#ffffff", weight: 7, opacity: 1, fillOpacity: 0 },
+          interactive: false,
+        }).addTo(map);
+        L.geoJSON({ type: "FeatureCollection", features: target } as never, {
+          style: { color: "#2A2540", weight: 3.5, opacity: 1, fillOpacity: 0 },
           interactive: false,
         }).addTo(map);
       }

@@ -121,7 +121,7 @@ function TokyoWardsMap({ mode }: { mode: Mode }) {
       <div className="map-key">
         <span><i className="legend-swatch unstable-swatch" /> Paler = less certain (&lt;{Math.round(STABLE_AT * 100)}%)</span>
         <span><i className="legend-swatch ageing-outline-swatch" /> Dark outline = aging area</span>
-        <span><i className="legend-swatch target-outline-swatch" /> Gold = Ojima 4-chome</span>
+        <span><i className="legend-swatch target-outline-swatch" /> Thick ring = Ojima 4-chome</span>
       </div>
     </>
   );
@@ -217,7 +217,6 @@ export default function Home() {
             <>
               <div className="panel-heading"><div><span className="eyebrow">Step 01 · Neighborhood map</span><h2>How is each neighborhood used?</h2></div></div>
               <TokyoWardsMap mode={mode} />
-              {mode === "aging" && <TypeSummary data={typeData} />}
             </>
           ) : (
             <>
@@ -251,25 +250,29 @@ export default function Home() {
         <aside className={"results-panel " + (view === "areas" ? "picks-mode" : "results-mode")} aria-live="polite">
           {view === "areas" ? (
             <>
-              <div className="results-header"><div><span className="eyebrow">Selected communities</span><h2>Aging and losing vitality</h2></div><span className="results-icon"><UsersRound size={18} /></span></div>
-              <p className="panel-lede">Many older residents, fading local activity. Pick one to test a new facility.</p>
-              <div className="pick-list">
-                {communities.map((community) => {
-                  const mesh = community.mesh ? typeData?.meshes[community.mesh] : undefined;
-                  return (
-                    <article className={"pick-card" + (selectedCommunityId === community.id ? " selected" : "")} key={community.id}>
-                      <button className="pick-main" onClick={() => setSelectedCommunityId(community.id)}>
-                        <span className="pick-status"><span className={community.status === "connected" ? "status-dot connected" : "status-dot"} /> {community.status === "connected" ? "Results ready" : "Coming soon"}</span>
-                        <strong className="pick-name">{community.name}</strong>
-                        <span className="pick-sub">{community.english} · {community.ward}</span>
-                        <span className="pick-profile">{community.profile}</span>
-                        {mesh && <span className="type-tag"><i className="legend-swatch" style={{ background: TYPE_STYLE[mesh.t].color }} /> {TYPE_STYLE[mesh.t].label} area</span>}
-                      </button>
-                      <button className="text-button" onClick={() => openSimulation(community.id)}>Simulate <ArrowUpRight size={15} /></button>
-                    </article>
-                  );
-                })}
-              </div>
+              {mode === "aging" && (
+                <section className="rp-card rp-types">
+                  <div className="results-header"><div><span className="eyebrow">Map legend</span><h2>What the colors mean</h2></div></div>
+                  <TypeSummary data={typeData} />
+                </section>
+              )}
+              <section className="rp-card rp-picks">
+                <div className="results-header"><div><span className="eyebrow">Selected communities</span><h2>Aging and losing vitality</h2></div><span className="results-icon"><UsersRound size={18} /></span></div>
+                <div className="pick-list">
+                  {communities.map((community) => {
+                    const mesh = community.mesh ? typeData?.meshes[community.mesh] : undefined;
+                    return (
+                      <article className={"pick-card" + (selectedCommunityId === community.id ? " selected" : "")} key={community.id}>
+                        <button className="pick-main" onClick={() => setSelectedCommunityId(community.id)}>
+                          <span className="pick-top"><strong className="pick-name">{community.name}</strong><span className="pick-sub">{community.english}</span><span className={community.status === "connected" ? "pick-badge ready" : "pick-badge"}>{community.status === "connected" ? "Results ready" : "Coming soon"}</span></span>
+                          <span className="pick-profile">{community.profile}{mesh && <> · <i className="legend-swatch" style={{ background: TYPE_STYLE[mesh.t].color }} /> {TYPE_STYLE[mesh.t].label}</>}</span>
+                        </button>
+                        <button className="text-button" onClick={() => openSimulation(community.id)}>Simulate <ArrowUpRight size={15} /></button>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
             </>
           ) : (
             <>
