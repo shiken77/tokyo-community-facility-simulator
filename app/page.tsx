@@ -235,6 +235,15 @@ export default function Home() {
               ) : (
                 <div className="scenario-context"><div className="context-title"><div><span className="eyebrow">Scenario</span><h3>Ojima 4-chome · Hobby &amp; self-development</h3></div><span className="result-chip">vs. no new facility</span></div><div className="context-facts"><div><span>1 km square</span><strong>53394626</strong></div><div><span>Residents 65+</span><strong>{ojima ? `${ojima.p65}%` : "27.3%"}</strong></div><div><span>Area type</span><strong>{ojima ? TYPE_STYLE[ojima.t].label : "—"}</strong></div></div></div>
               )}
+              {showResults && (
+                <details className="sim-more">
+                  <summary>Show detailed metrics</summary>
+                  <div className="sim-details">
+                  <div className="detail-block"><div className="detail-heading"><div><span className="eyebrow">Details</span><h3>For the area</h3></div></div>{connectedResults.neighborhood.map((metric) => <MetricBar key={metric.label} {...metric} />)}</div>
+                  <div className="detail-block"><div className="detail-heading"><div><span className="eyebrow">Details</span><h3>For residents</h3></div></div>{connectedResults.resident.map((metric) => <MetricBar key={metric.label} {...metric} />)}</div>
+                  </div>
+                </details>
+              )}
             </>
           )}
         </section>
@@ -272,8 +281,6 @@ export default function Home() {
                     <article className="benefit-card resident"><div className="benefit-top"><span className="benefit-icon"><UsersRound size={17} /></span><span className="benefit-label">For residents</span></div><h3>Seniors go out more</h3><strong className="headline-number">+12.1%</strong><p>Free-time hours of non-commuting seniors</p><div className="signal"><span className="signal-bar" /><span>Easier to go out nearby</span></div></article>
                   </div>
                   <div className="quadrant-card"><div className="quadrant-heading"><div><span className="eyebrow">Overall</span><h3>Area vs. residents</h3></div><span className="mixed-chip">Mixed but promising</span></div><div className="axis-title axis-title-y">Benefit to residents ↑</div><div className="quadrant"><span className="quad-label q1">Both gain</span><span className="quad-label q2">Residents gain</span><span className="quad-label q3">Little change</span><span className="quad-label q4">Area gains</span><span className="quad-line horizontal" /><span className="quad-line vertical" /><span className="quad-point"><span>Ojima 4-chome</span></span></div><div className="axis-title axis-title-x">Benefit to the area →</div></div>
-                  <div className="detail-block"><div className="detail-heading"><div><span className="eyebrow">Details</span><h3>For the area</h3></div></div>{connectedResults.neighborhood.map((metric) => <MetricBar key={metric.label} {...metric} />)}</div>
-                  <div className="detail-block"><div className="detail-heading"><div><span className="eyebrow">Details</span><h3>For residents</h3></div></div>{connectedResults.resident.map((metric) => <MetricBar key={metric.label} {...metric} />)}</div>
                 </>
               ) : (
                 <div className="results-placeholder"><div className="empty-icon"><BarChart3 size={22} /></div><h3>Nothing to show yet</h3><p>{canSimulate ? "Press Run simulation to see who gains." : "Only Ojima 4-chome + Hobby & self-development has results so far."}</p></div>
