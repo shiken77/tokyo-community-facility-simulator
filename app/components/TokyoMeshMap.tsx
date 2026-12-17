@@ -23,8 +23,8 @@ type MeshResult = { a: 0 | 1; p65: number; t: MeshType; s: number };
 type TypeData = { meta: Record<string, string | number>; meshes: Record<string, MeshResult> };
 
 export const TYPE_STYLE: Record<MeshType, { label: string; color: string; desc: string }> = {
-  "self-contained": { label: "Self-contained", color: "#5A3D9E", desc: "Locals stay · few visitors" },
-  hub: { label: "Hub", color: "#8FB0F2", desc: "Locals stay · many visitors" },
+  "self-contained": { label: "Self-contained", color: "#8B6EC7", desc: "Locals stay · few visitors" },
+  hub: { label: "Hub", color: "#A9C4F5", desc: "Locals stay · many visitors" },
   "hollowed-out": { label: "Hollowed-out", color: "#D9770F", desc: "Locals leave · few visitors" },
   "pass-through": { label: "Pass-through", color: "#EFDC5A", desc: "Locals leave · many visitors" },
 };

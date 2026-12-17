@@ -213,3 +213,18 @@ html,body,.app-shell{background:#F5F4ED}
 @media (max-width:720px){.results-panel.picks-mode{display:flex}.rp-picks{overflow:visible}}
 .pick-badge{margin-left:auto;padding:2px 7px;color:#7A7060;border-radius:99px;background:#F1ECD2;font-size:10px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}.pick-badge.ready{color:#fff;background:#5E84E2}.rp-picks .pick-main{gap:2px}
 .rp-types .type-card p{white-space:nowrap}.rp-types .type-summary{margin-top:6px}.rp-types{padding:12px 14px}.rp-picks{padding:12px 14px}.rp-picks .pick-list{margin-top:8px;gap:6px}.rp-picks .pick-card{padding:7px 12px}@media (max-height:860px) and (min-width:721px){.rp-types .type-count{display:none}.rp-types .type-card{padding:6px 10px}}
+
+/* Lighter violet */
+.topbar,.mode-tabs{background:#7D62BE}
+.brand-kicker{color:#EDE6FA}.data-pill{color:#F3EEFC}.icon-button{color:#EDE6FA}
+.mode-tab{color:#F1ECFB;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.1)}.mode-tab small{color:#E2D9F6}
+.mode-tab-locked:disabled{color:#EDE6FA}.coming-soon-badge{color:#fff;border-color:rgba(255,255,255,.35)}
+.brand-mark{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
+.left-rail{color:#4A4268;border:1px solid #DCD2F0;background:#EEE9F8;box-shadow:0 10px 26px rgba(139,110,199,.12)}
+.left-rail .rail-heading h2{color:var(--navy)}.left-rail .eyebrow,.left-rail .mini-label{color:#6A4FB0}
+.left-rail .reset-button{color:#6E6690}.left-rail .reset-button:hover{color:var(--navy)}
+.left-rail .step{color:#5E5580}.left-rail .step:hover{background:rgba(139,110,199,.08)}.left-rail .step-number{color:#9C8CC8}
+.left-rail .step.active{color:var(--navy);border-color:#DCD2F0;background:#fff;box-shadow:0 6px 16px rgba(139,110,199,.16)}
+.left-rail .rail-note{color:#5E5580;border-color:#DCD2F0;background:rgba(255,255,255,.6)}.left-rail .rail-note strong{color:var(--navy)}.left-rail .rail-note svg{color:#8B6EC7}
+.left-rail .rail-footer{color:#5E5580;border-top-color:#DCD2F0}.left-rail .rail-footer strong{color:var(--navy)}
+.unstable-swatch{background:linear-gradient(90deg,rgba(139,110,199,.34) 50%,rgba(217,119,15,.34) 50%)}
