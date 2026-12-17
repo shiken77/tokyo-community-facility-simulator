@@ -16,6 +16,22 @@ type MeshCollection = {
   features: MeshFeature[];
 };
 
+export type MeshType = "self-contained" | "hub" | "hollowed-out" | "pass-through";
+
+// Result per residential mesh: a = ageing (0/1), p65 = 65+ share (%), t = type, s = certainty (share of resamples giving the same type)
+type MeshResult = { a: 0 | 1; p65: number; t: MeshType; s: number };
+type TypeData = { meta: Record<string, string | number>; meshes: Record<string, MeshResult> };
+
+export const TYPE_STYLE: Record<MeshType, { label: string; color: string; desc: string }> = {
+  "self-contained": { label: "Self-contained", color: "#2a9d8f", desc: "Residents stay nearby. Few visitors come." },
+  hub: { label: "Hub", color: "#257de0", desc: "Residents stay nearby. Many visitors come." },
+  "hollowed-out": { label: "Hollowed-out", color: "#e56b5d", desc: "Residents go elsewhere. Few visitors come." },
+  "pass-through": { label: "Pass-through", color: "#8a63d2", desc: "Residents go elsewhere. Many visitors come." },
+};
+
+export const STABLE_AT = 0.8; // types with certainty below 80% are drawn lighter
+const TARGET_KEY = "53394626"; // Ojima 4-chome, the connected simulation scenario
+
 export default function TokyoMeshMap({ mode }: Props) {
   const mapNode = useRef<HTMLDivElement>(null);
 
@@ -26,8 +42,12 @@ export default function TokyoMeshMap({ mode }: Props) {
     const loadMap = async () => {
       const L = await import("leaflet");
       const baseUrl = import.meta.env.BASE_URL ?? "/";
-      const response = await fetch(`${baseUrl}tokyo_mesh1000.geojson`);
-      const data = (await response.json()) as MeshCollection;
+      const [data, types] = await Promise.all([
+        fetch(`${baseUrl}tokyo_mesh1000.geojson`).then((r) => r.json() as Promise<MeshCollection>),
+        mode === "aging"
+          ? fetch(`${baseUrl}rq1_mesh_types.json`).then((r) => r.json() as Promise<TypeData>)
+          : Promise.resolve(null),
+      ]);
       if (disposed || !mapNode.current) return;
 
       map = L.map(mapNode.current, {
@@ -45,27 +65,36 @@ export default function TokyoMeshMap({ mode }: Props) {
 
       const wardFeatures = data.features.filter((feature) => feature.properties?.name);
       const meshFeatures = data.features.filter((feature) => feature.properties?.key_code);
-      const problemKeys = mode === "aging" ? new Set(["53394626"]) : new Set<string>();
+      const results = types?.meshes ?? {};
 
       const meshLayer = L.geoJSON(
         { type: "FeatureCollection", features: meshFeatures } as never,
         {
           style: (feature) => {
             const key = String(feature?.properties?.key_code ?? "");
-            const problem = problemKeys.has(key);
+            const r = results[key];
+            if (!r) {
+              // outside the 519-mesh residential sample (or mothers mode)
+              return { color: "#697989", weight: 0.45, opacity: 0.4, fillColor: "#77818e", fillOpacity: 0.12 };
+            }
+            const stable = r.s >= STABLE_AT;
             return {
-              color: problem ? "#1f5fc7" : "#697989",
-              weight: problem ? 1.5 : 0.45,
-              opacity: problem ? 0.95 : 0.46,
-              fillColor: problem ? "#2f73dc" : "#77818e",
-              fillOpacity: problem ? 0.62 : 0.18,
+              color: r.a === 1 ? "#1b2b3c" : "#ffffff",
+              weight: r.a === 1 ? 1.4 : 0.6,
+              opacity: r.a === 1 ? 0.95 : 0.8,
+              fillColor: TYPE_STYLE[r.t].color,
+              fillOpacity: stable ? 0.78 : 0.34,
             };
           },
           onEachFeature: (feature, layer) => {
             const key = String(feature?.properties?.key_code ?? "");
-            if (problemKeys.has(key)) {
-              layer.bindTooltip("Problem mesh · " + key, { sticky: true, direction: "top" });
-            }
+            const r = results[key];
+            if (!r) return;
+            const tip =
+              `<strong>${TYPE_STYLE[r.t].label}</strong>${key === TARGET_KEY ? " · Ojima 4-chome target" : ""}<br/>` +
+              `${TYPE_STYLE[r.t].desc}<br/>` +
+              `${r.a === 1 ? "Aging area" : "Other area"} · 65+: ${r.p65}% · certainty ${Math.round(r.s * 100)}%`;
+            layer.bindTooltip(tip, { sticky: true, direction: "top", className: "type-tooltip" });
           },
         },
       ).addTo(map);
@@ -79,8 +108,18 @@ export default function TokyoMeshMap({ mode }: Props) {
             opacity: 0.82,
             fillOpacity: 0,
           },
+          interactive: false, // ward outlines sit on top; let hover reach the meshes
         },
       ).addTo(map);
+
+      // keep the connected scenario visible on top of the type layer
+      const target = meshFeatures.filter((feature) => feature.properties?.key_code === TARGET_KEY);
+      if (mode === "aging" && target.length) {
+        L.geoJSON({ type: "FeatureCollection", features: target } as never, {
+          style: { color: "#f2b632", weight: 3.2, opacity: 1, fillOpacity: 0 },
+          interactive: false,
+        }).addTo(map);
+      }
 
       if (meshLayer.getBounds().isValid()) {
         map.fitBounds(meshLayer.getBounds(), { padding: [15, 15] });

@@ -6,7 +6,8 @@ An interactive research prototype for evaluating targeted community-facility int
 
 ## What the prototype shows
 
-- A Tokyo 23-ward map with a 1 km mesh overlay and candidate problem communities.
+- A Tokyo 23-ward map that sorts every residential 1 km square into four neighborhood types (self-contained, hub, hollowed-out, pass-through), based on whether residents go out nearby and whether visitors come in (weekday outings, May 2022).
+- A short list of selected communities that are aging and losing vitality.
 - A scenario interface for selecting a community and facility type.
 - Two complementary policy outcomes: **place-based benefit** and **resident benefit**.
 - A connected demonstration for Ojima 4-chome using a hobby and self-development facility scenario.
