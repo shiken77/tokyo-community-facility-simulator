@@ -228,3 +228,9 @@ html,body,.app-shell{background:#F5F4ED}
 .left-rail .rail-note{color:#5E5580;border-color:#DCD2F0;background:rgba(255,255,255,.6)}.left-rail .rail-note strong{color:var(--navy)}.left-rail .rail-note svg{color:#8B6EC7}
 .left-rail .rail-footer{color:#5E5580;border-top-color:#DCD2F0}.left-rail .rail-footer strong{color:var(--navy)}
 .unstable-swatch{background:linear-gradient(90deg,rgba(139,110,199,.34) 50%,rgba(217,119,15,.34) 50%)}
+
+/* Narrower left rail, wider map */
+@media (min-width:1101px){.workspace{grid-template-columns:178px minmax(0,1fr) minmax(360px,430px)}}
+.left-rail{padding:14px 12px}
+.left-rail .step{padding:8px 9px;gap:8px}.left-rail .rail-note{padding:9px 10px}
+.left-rail .rail-heading h2{font-size:18px}
